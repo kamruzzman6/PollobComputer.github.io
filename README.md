@@ -1,543 +1,396 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Photocopy & Application Services — Portfolio</title>
-  <meta name="description" content="Professional photocopy, print, scan, and guided application services. Portfolio, services, work samples, testimonials, and contact." />
-  <style>
-    :root{
-      --bg:#0b0f14;
-      --panel:rgba(255,255,255,0.06);
-      --panel-2:rgba(255,255,255,0.1);
-      --ink:#e6eef7;
-      --muted:#9fb0c3;
-      --brand:#64f4ac;
-      --brand-2:#57b8ff;
-      --accent:#ffd166;
-      --danger:#ff6b6b;
-      --radius:16px;
-      --shadow: 0 20px 50px rgba(0,0,0,0.35);
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth} /* smooth section jumps */
-    body{
-      margin:0; color:var(--ink); background:
-        radial-gradient(1200px 800px at 0% 0%, #0a1220 10%, transparent 55%),
-        radial-gradient(1200px 800px at 100% 100%, #0a1a18 10%, transparent 55%),
-        linear-gradient(120deg,#0b0f14,#0f131b);
-      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
-    }
-    a{color:inherit; text-decoration:none}
-    .wrap{max-width:1100px; margin:0 auto; padding:0 18px}
-    /* Navbar */
-    .nav{
-      position:sticky; top:0; z-index:20;
-      backdrop-filter: blur(10px);
-      background: linear-gradient(0deg, rgba(255,255,255,0.03), rgba(255,255,255,0.08));
-      border-bottom:1px solid rgba(255,255,255,0.1);
-    }
-    .nav .row{display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 0}
-    .brand{
-      display:flex; align-items:center; gap:12px;
-    }
-    .logo{
-      width:40px; height:40px; border-radius:12px;
-      background: radial-gradient(100% 100% at 35% 30%, var(--brand) 0%, #27e2a1 35%, #1a9fff 100%);
-      box-shadow: 0 6px 18px rgba(39,226,161,0.35), inset 0 0 18px rgba(255,255,255,0.25);
-    }
-    .brand .title{font-weight:800; letter-spacing:0.2px}
-    .menu{display:flex; gap:10px; flex-wrap:wrap}
-    .menu a{
-      padding:8px 12px; border-radius:10px; border:1px solid transparent;
-      background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
-      transition:.2s ease;
-      font-weight:600; color:var(--ink)
-    }
-    .menu a.active{box-shadow: 0 0 0 3px rgba(100,244,172,0.25); border-color: rgba(100,244,172,0.4)}
-    /* Hero */
-    .hero{
-      padding:64px 0 24px; position:relative; overflow:hidden;
-    }
-    .hero .grid{display:grid; gap:22px}
-    @media(min-width:960px){.hero .grid{grid-template-columns: 1.2fr 1fr}}
-    .badge{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; font-size:12px; color:#071018; background:linear-gradient(180deg,#9afaa3,#5bdc76); border:1px solid rgba(0,0,0,0.08)}
-    .headline{font-size:clamp(28px,4vw,44px); font-weight:900; line-height:1.1; margin:10px 0 8px}
-    .muted{color:var(--muted)}
-    .panel{
-      background: var(--panel);
-      border:1px solid rgba(255,255,255,0.1);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-    }
-    .p16{padding:16px}
-    .p24{padding:24px}
-    .btn{
-      appearance:none; border:none; cursor:pointer; border-radius:12px; font-weight:700; padding:12px 16px;
-      background: linear-gradient(180deg, #9afaa3, #5bdc76); color:#071018; border:1px solid rgba(0,0,0,0.1); transition:.15s ease;
-    }
-    .btn:hover{transform:translateY(-1px)}
-    .btn.alt{background: linear-gradient(180deg,#9fd8ff,#57b8ff)}
-    .btn.ghost{background: transparent; color:var(--ink); border:1px solid rgba(255,255,255,0.2)}
-    .cta{display:flex; gap:10px; flex-wrap:wrap}
-    /* Sections */
-    section{scroll-margin-top:90px; padding:40px 0}
-    .sec-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:16px}
-    .sec-title{font-weight:800; font-size:22px}
-    .grid{display:grid; gap:16px}
-    @media(min-width:860px){.grid-3{grid-template-columns: repeat(3,1fr)}}
-    @media(min-width:860px){.grid-2{grid-template-columns: repeat(2,1fr)}}
-    .card{background: var(--panel); border:1px solid rgba(255,255,255,0.1); border-radius:16px; padding:16px; box-shadow: var(--shadow)}
-    .card .icon{width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background: linear-gradient(180deg, rgba(100,244,172,0.2), rgba(100,244,172,0.06)); border:1px solid rgba(100,244,172,0.35)}
-    .price{font-weight:800; color:#9afaa3}
-    .gallery{display:grid; grid-template-columns: repeat(2,1fr); gap:12px}
-    @media(min-width:680px){.gallery{grid-template-columns: repeat(3,1fr)}}
-    .shot{
-      aspect-ratio: 4/3; border-radius:14px; border:1px solid rgba(255,255,255,0.12); overflow:hidden;
-      background:
-        radial-gradient(120% 120% at 80% 0%, rgba(100,244,172,0.2), transparent 55%),
-        radial-gradient(120% 120% at 20% 100%, rgba(87,184,255,0.2), transparent 55%),
-        linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
-    }
-    .testi{display:flex; gap:12px; align-items:flex-start}
-    .bubble{
-      background: rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); padding:12px 14px; border-radius:12px
-    }
-    .faq dt{font-weight:700; margin-top:8px}
-    .faq dd{margin:4px 0 12px 0; color:var(--muted)}
-    .contact-form .field{display:flex; flex-direction:column; gap:6px; margin-bottom:12px}
-    .contact-form input, .contact-form select, .contact-form textarea{
-      width:100%; padding:12px; border-radius:10px; border:1px solid rgba(255,255,255,0.15);
-      background: rgba(255,255,255,0.04); color:var(--ink); outline:none; transition:.15s ease;
-    }
-    .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus{box-shadow: 0 0 0 3px rgba(100,244,172,0.25); border-color: rgba(100,244,172,0.45)}
-    .foot{padding:24px 0 40px; color:var(--muted); text-align:center}
-    /* Reveal animations */
-    .reveal{opacity:0; transform: translateY(14px); transition: opacity .6s ease, transform .6s ease}
-    .reveal.in{opacity:1; transform:none}
-    /* Theme toggle */
-    .toggle{display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border:1px solid rgba(255,255,255,0.15); border-radius:10px; background: rgba(255,255,255,0.05); cursor:pointer}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MD Pollob - Personal Website</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #ff6b35;
+        }
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+        .nav-links li a {
+            transition: color 0.3s;
+        }
+        .nav-links li a:hover {
+            color: #ff6b35;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background: #333;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://source.unsplash.com/featured/?person,warm') no-repeat center/cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+        .hero-content {
+            z-index: 1;
+            animation: fadeInUp 1s ease-out;
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .btn {
+            background: #ff6b35;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: inline-block;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 107, 53, 0.3);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .about, .skills, .portfolio, .contact {
+            background: white;
+            margin: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 50px;
+        }
+        .about {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .about img {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+        .skills {
+            text-align: center;
+        }
+        .skill-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .skill-item {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 30px;
+            border-radius: 15px;
+            transition: transform 0.3s;
+        }
+        .skill-item:hover {
+            transform: scale(1.05);
+        }
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .portfolio-item {
+            background: #f9f9f9;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .portfolio-item:hover {
+            transform: translateY(-10px);
+        }
+        .portfolio-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .contact form {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .contact input, .contact textarea {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 10px;
+            background: #f5f5f5;
+            font-family: inherit;
+        }
+
+        /* Illustrations (CSS-based) */
+        .illustration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #ff6b35, #f7931e);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 6s ease-in-out infinite;
+        }
+        .illustration:nth-child(1) { top: 20%; left: 10%; }
+        .illustration:nth-child(2) { top: 60%; right: 10%; }
+        .illustration:nth-child(3) { bottom: 20%; left: 20%; }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                padding: 20px;
+                box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            }
+            .nav-links.active {
+                display: flex;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .about {
+                flex-direction: column;
+                text-align: center;
+            }
+            .about img {
+                width: 200px;
+                height: 200px;
+            }
+        }
+    </style>
 </head>
 <body>
+    <header>
+        <nav class="container">
+            <div class="logo">MD Pollob</div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#portfolio">Portfolio</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+        </nav>
+    </header>
 
-  <!-- Nav -->
-  <nav class="nav">
-    <div class="wrap row">
-      <div class="brand">
-        <div class="logo" aria-hidden="true"></div>
+    <section id="hero" class="hero">
+        <div class="illustration"></div>
+        <div class="illustration"></div>
+        <div class="illustration"></div>
+        <div class="hero-content">
+            <h1>Hello, I'm MD Pollob</h1>
+            <p>A passionate storyteller, creator, and dreamer. I believe in the power of connection, creativity, and making the world a little warmer, one idea at a time.</p>
+            <a href="#about" class="btn">Get to Know Me</a>
+        </div>
+    </section>
+
+    <section id="about" class="about container">
+        <img src="https://source.unsplash.com/featured/?portrait,warm" alt="MD Pollob">
         <div>
-          <div class="title" id="shopName">Copy & Care Studio</div>
-          <div class="muted" id="tagline">Photocopy • Print • Scan • Application help</div>
+            <h2>About Me</h2>
+            <p>Hi there! I'm MD Pollob, a curious soul with a heart for adventure and innovation. Whether it's crafting digital experiences or sharing stories that touch the soul, I pour my passion into everything I do. Life's too short not to chase dreams and build meaningful connections.</p>
+            <p>When I'm not creating, you'll find me exploring nature, reading heartfelt books, or sipping coffee while pondering the universe. Let's connect and make something beautiful together.</p>
         </div>
-      </div>
-      <div class="menu" id="menu">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#services">Services</a>
-        <a href="#work">Work</a>
-        <a href="#testimonials">Testimonials</a>
-        <a href="#contact">Contact</a>
-        <button class="toggle" id="themeToggle" title="Toggle theme">Theme</button>
-      </div>
-    </div>
-  </nav>
+    </section>
 
-  <!-- Hero -->
-  <header id="home" class="hero">
-    <div class="wrap grid">
-      <div class="panel p24 reveal">
-        <span class="badge">Fast • Neat • Affordable</span>
-        <h1 class="headline">High‑quality copies and guided applications that make paperwork effortless</h1>
-        <p class="muted">B/W and color photocopy, crisp prints, quick scans, and hands‑on help for university, college, and job portals—presented here as a clean portfolio for an instant overview.</p>
-        <div class="cta" style="margin-top:14px">
-          <a id="ctaWhatsApp" class="btn">WhatsApp</a>
-          <a id="ctaCall" class="btn alt">Call</a>
-          <a id="ctaEmail" class="btn ghost">Email</a>
+    <section id="skills" class="skills container">
+        <h2>My Skills</h2>
+        <div class="skill-grid">
+            <div class="skill-item">
+                <h3>Creativity</h3>
+                <p>Turning ideas into emotional, visual stories.</p>
+            </div>
+            <div class="skill-item">
+                <h3>Tech Wizardry</h3>
+                <p>Building responsive websites and apps with love.</p>
+            </div>
+            <div class="skill-item">
+                <h3>Storytelling</h3>
+                <p>Crafting narratives that resonate and inspire.</p>
+            </div>
+            <div class="skill-item">
+                <h3>Empathy</h3>
+                <p>Understanding people to create human-centered solutions.</p>
+            </div>
         </div>
-        <div class="muted" style="margin-top:10px; font-size:12px">Open hours: <span id="hours">Sat–Thu 9:00–21:00</span> • <span id="address">Mirpur, Dhaka</span></div>
-      </div>
-      <div class="reveal">
-        <div class="panel p16">
-          <div class="card" style="margin-bottom:12px">
-            <div class="icon" aria-hidden="true">📄</div>
-            <div style="font-weight:700; margin-top:8px">Copy & Print</div>
-            <div class="muted">Sharp B/W and vibrant color on premium paper, A4–A3.</div>
-          </div>
-          <div class="card" style="margin-bottom:12px">
-            <div class="icon" aria-hidden="true">🖨️</div>
-            <div style="font-weight:700; margin-top:8px">Scan & Email</div>
-            <div class="muted">Multi‑page PDFs, crop/rotate, and quick share options.</div>
-          </div>
-          <div class="card">
-            <div class="icon" aria-hidden="true">🧭</div>
-            <div style="font-weight:700; margin-top:8px">Application Help</div>
-            <div class="muted">Account setup and guided form filling for portals.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </header>
+    </section>
 
-  <!-- About -->
-  <section id="about">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-title">About</div>
-      </div>
-      <div class="grid grid-2">
-        <article class="card reveal">
-          <h3 style="margin:0 0 6px 0">Reliable counter partner</h3>
-          <p class="muted" style="margin:0">From urgent copies to complex online applications, services are tuned for accuracy, speed, and clear communication.</p>
-        </article>
-        <article class="card reveal">
-          <h3 style="margin:0 0 6px 0">Tools and workflow</h3>
-          <p class="muted" style="margin:0">Color‑calibrated printing, document cleanup for scans, and a step‑by‑step portal checklist keep jobs consistent.</p>
-        </article>
-      </div>
-    </div>
-  </section>
+    <section id="portfolio" class="portfolio container">
+        <h2>My Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="https://source.unsplash.com/featured/?design,creative" alt="Project 1">
+                <div style="padding: 20px;">
+                    <h3>Creative Design Project</h3>
+                    <p>A heartfelt design that blends emotion and functionality.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://source.unsplash.com/featured/?web,modern" alt="Project 2">
+                <div style="padding: 20px;">
+                    <h3>Modern Web App</h3>
+                    <p>An interactive experience built with care and innovation.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="https://source.unsplash.com/featured/?story,book" alt="Project 3">
+                <div style="padding: 20px;">
+                    <h3>Storytelling Campaign</h3>
+                    <p>Connecting hearts through powerful narratives.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  <!-- Services -->
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-title">Services & Pricing</div>
-        <div class="muted" style="font-size:12px">Samples • Custom jobs welcome</div>
-      </div>
-      <div class="grid grid-3">
-        <div class="card reveal">
-          <div class="icon">🖨️</div>
-          <h4 style="margin:10px 0 4px 0">Photocopy (B/W)</h4>
-          <div class="muted">A4 plain, crisp mono copies for study or office.</div>
-          <div class="price" style="margin-top:8px">৳ 2.5 / page</div>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🖨️</div>
-          <h4 style="margin:10px 0 4px 0">Photocopy (Color)</h4>
-          <div class="muted">Vivid color copies on quality stock, A4/A3.</div>
-          <div class="price" style="margin-top:8px">৳ 12 / page</div>
-        </div>
-        <div class="card reveal">
-          <div class="icon">📠</div>
-          <h4 style="margin:10px 0 4px 0">Scanning</h4>
-          <div class="muted">Clean PDFs, auto‑contrast, multi‑page merge.</div>
-          <div class="price" style="margin-top:8px">৳ 8 / page</div>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🧷</div>
-          <h4 style="margin:10px 0 4px 0">Binding</h4>
-          <div class="muted">Staple or spiral options for notes and reports.</div>
-          <div class="price" style="margin-top:8px">৳ 5–40</div>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🧭</div>
-          <h4 style="margin:10px 0 4px 0">Application Help</h4>
-          <div class="muted">Email creation, document prep, and portal submission.</div>
-          <div class="price" style="margin-top:8px">৳ 150–500 / job</div>
-        </div>
-        <div class="card reveal">
-          <div class="icon">🧾</div>
-          <h4 style="margin:10px 0 4px 0">Resume Print</h4>
-          <div class="muted">Neat layout checks and premium paper options.</div>
-          <div class="price" style="margin-top:8px">৳ 20–40 / page</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Work -->
-  <section id="work">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-title">Work Samples</div>
-        <div class="muted" style="font-size:12px">Representative visuals</div>
-      </div>
-      <div class="gallery">
-        <div class="shot reveal" title="Color copy sample"></div>
-        <div class="shot reveal" title="Scan cleanup sample"></div>
-        <div class="shot reveal" title="Application form summary"></div>
-        <div class="shot reveal" title="Binding set"></div>
-        <div class="shot reveal" title="Resume print"></div>
-        <div class="shot reveal" title="Bulk copy job"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Testimonials -->
-  <section id="testimonials">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-title">Testimonials</div>
-        <div class="muted" style="font-size:12px">What customers say</div>
-      </div>
-      <div class="grid grid-2">
-        <div class="card reveal testi">
-          <div class="icon">⭐</div>
-          <div>
-            <div class="bubble">Quick copy and scan—saved time before class.</div>
-            <div class="muted" style="margin-top:6px; font-size:12px">Student • BSc</div>
-          </div>
-        </div>
-        <div class="card reveal testi">
-          <div class="icon">⭐</div>
-          <div>
-            <div class="bubble">Helped open accounts and submit college form correctly.</div>
-            <div class="muted" style="margin-top:6px; font-size:12px">Guardian</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Contact -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-title">Contact</div>
-        <div class="muted" style="font-size:12px">WhatsApp • Call • Email</div>
-      </div>
-      <div class="grid grid-2">
-        <div class="card p16 reveal">
-          <div style="font-weight:700; margin-bottom:8px">Quick actions</div>
-          <div class="cta" style="margin-bottom:12px">
-            <a id="waQuick" class="btn">WhatsApp now</a>
-            <a id="callQuick" class="btn alt">Call</a>
-            <a id="mailQuick" class="btn ghost">Email</a>
-          </div>
-          <address style="font-style:normal" class="muted">
-            <div id="addressBlock">Mirpur, Dhaka</div>
-            <div><span id="phoneBlock">+8801XXXXXXXXX</span> • <span id="emailBlock">hello@example.com</span></div>
-            <div>Hours: <span id="hoursBlock">Sat–Thu 9:00–21:00</span></div>
-          </address>
-          <div class="muted" style="font-size:12px; margin-top:8px">Response time: typically within minutes during open hours</div>
-        </div>
-        <form class="card p16 contact-form reveal" id="contactForm" novalidate>
-          <div class="field">
-            <label for="name">Name</label>
-            <input id="name" placeholder="Full name" required />
-          </div>
-          <div class="field">
-            <label for="phone">Phone</label>
-            <input id="phone" type="tel" inputmode="tel" placeholder="+8801XXXXXXXXX" />
-          </div>
-          <div class="field">
-            <label for="email">Email</label>
-            <input id="email" type="email" placeholder="name@example.com" />
-          </div>
-          <div class="field">
-            <label for="service">Service</label>
-            <select id="service">
-              <option>Photocopy</option>
-              <option>Printing</option>
-              <option>Scanning</option>
-              <option>Application Help</option>
-              <option>Resume Print</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="msg">Message</label>
-            <textarea id="msg" placeholder="What’s needed?"></textarea>
-          </div>
-          <div class="cta">
-            <button class="btn" type="submit">Send via WhatsApp</button>
-            <button class="btn ghost" type="button" id="sendEmail">Send Email</button>
-          </div>
-          <div class="muted" style="font-size:12px; margin-top:8px">No server required—opens WhatsApp or the default email app with a pre‑filled message</div>
+    <section id="contact" class="contact container">
+        <h2>Let's Connect</h2>
+        <p>Ready to chat? Drop me a message—I'm all ears!</p>
+        <form action="#" method="post">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+            <button type="submit" class="btn">Send Message</button>
         </form>
-      </div>
+    </section>
 
-      <dl class="faq wrap" style="margin-top:20px">
-        <dt class="reveal">What to bring for applications?</dt>
-        <dd class="reveal">Bring NID/passport, academic certificates, a photo, and an active phone/email for account verification.</dd>
-        <dt class="reveal">Are custom sizes supported?</dt>
-        <dd class="reveal">Yes—ask for photo sizes, A3, or bulk sets; pricing depends on paper and quantity.</dd>
-      </dl>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="wrap">© <span id="year"></span> <span id="shopNameFoot">Copy & Care Studio</span> • Portfolio</div>
-  </footer>
-
-  <script>
-    // --- CONFIG: customize these values ---
-    const CONFIG = {
-      shopName: "Copy & Care Studio",
-      tagline: "Photocopy • Print • Scan • Application help",
-      phone: "+8801XXXXXXXXX",          // display format
-      telHref: "+8801XXXXXXXXX",        // tel: number (can keep +)
-      whatsappNumber: "8801XXXXXXXXX",  // wa.me format: country code + number, no plus or spaces
-      email: "hello@example.com",
-      hours: "Sat–Thu 9:00–21:00",
-      address: "Mirpur, Dhaka"
-    };
-
-    // --- Apply config to DOM ---
-    function applyConfig(){
-      const $ = (s)=>document.querySelector(s);
-      $("#shopName").textContent = CONFIG.shopName;
-      $("#shopNameFoot").textContent = CONFIG.shopName;
-      $("#tagline").textContent = CONFIG.tagline;
-      $("#hours").textContent = CONFIG.hours;
-      $("#hoursBlock").textContent = CONFIG.hours;
-      $("#address").textContent = CONFIG.address;
-      $("#addressBlock").textContent = CONFIG.address;
-      $("#phoneBlock").textContent = CONFIG.phone;
-      $("#emailBlock").textContent = CONFIG.email;
-
-      // Click-to-chat / call / email
-      const waMsg = encodeURIComponent("Hello, I’d like to inquire about your services.");
-      const waLink = `https://wa.me/${CONFIG.whatsappNumber}?text=${waMsg}`;
-      const telLink = `tel:${CONFIG.telHref}`;
-      const mailSub = encodeURIComponent("Service inquiry");
-      const mailBody = encodeURIComponent("Hi,\n\nI’d like to know more about your services.\n\nThanks.");
-      const mailLink = `mailto:${CONFIG.email}?subject=${mailSub}&body=${mailBody}`;
-
-      // Header CTA
-      $("#ctaWhatsApp").setAttribute("href", waLink);
-      $("#ctaWhatsApp").setAttribute("target","_blank");
-      $("#ctaCall").setAttribute("href", telLink);
-      $("#ctaEmail").setAttribute("href", mailLink);
-
-      // Contact quick
-      $("#waQuick").setAttribute("href", waLink);
-      $("#waQuick").setAttribute("target","_blank");
-      $("#callQuick").setAttribute("href", telLink);
-      $("#mailQuick").setAttribute("href", mailLink);
-    }
-
-    // --- Smooth active menu state via IntersectionObserver ---
-    function setupScrollSpy(){
-      const links = Array.from(document.querySelectorAll('.menu a[href^="#"]'));
-      const map = new Map();
-      links.forEach(a=>{
-        const id = a.getAttribute('href');
-        const sec = document.querySelector(id);
-        if(sec) map.set(sec, a);
-      });
-      const obs = new IntersectionObserver((entries)=>{
-        entries.forEach(entry=>{
-          const a = map.get(entry.target);
-          if(!a) return;
-          if(entry.isIntersecting){
-            links.forEach(l=>l.classList.remove('active'));
-            a.classList.add('active');
-          }
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
         });
-      }, {root:null, rootMargin:"-45% 0px -50% 0px", threshold: 0.01});
-      map.forEach((_, sec)=> obs.observe(sec));
-    }
 
-    // --- Reveal on scroll using IntersectionObserver ---
-    function setupReveals(){
-      const obs = new IntersectionObserver((entries, observer)=>{
-        entries.forEach(e=>{
-          if(e.isIntersecting){
-            e.target.classList.add('in');
-            observer.unobserve(e.target);
-          }
-        });
-      }, {threshold: 0.12, rootMargin: "0px 0px -10% 0px"});
-      document.querySelectorAll('.reveal').forEach(el=> obs.observe(el));
-    }
-
-    // --- Contact form handlers ---
-    function setupContactForm(){
-      const f = document.getElementById('contactForm');
-      const sendEmailBtn = document.getElementById('sendEmail');
-      f.addEventListener('submit', (e)=>{
-        e.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const service = document.getElementById('service').value;
-        const msg = document.getElementById('msg').value.trim();
-
-        const txt =
-`Hello, I’d like ${service}.
-Name: ${name || '-'}
-Phone: ${phone || '-'}
-Email: ${email || '-'}
-Message: ${msg || '-'}
-— Sent from the portfolio site`;
-        const wa = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(txt)}`;
-        window.open(wa, '_blank');
-      });
-
-      sendEmailBtn.addEventListener('click', ()=>{
-        const name = document.getElementById('name').value.trim();
-        const phone = document.getElementById('phone').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const service = document.getElementById('service').value;
-        const msg = document.getElementById('msg').value.trim();
-
-        const sub = `Inquiry: ${service}`;
-        const body =
-`Hello,
-
-I’d like ${service}.
-Name: ${name || '-'}
-Phone: ${phone || '-'}
-Email: ${email || '-'}
-Message: ${msg || '-'}
-
-— Sent from the portfolio site`;
-        const mail = `mailto:${CONFIG.email}?subject=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
-        window.location.href = mail;
-      });
-    }
-
-    // --- Theme toggle (light/dark) ---
-    function setupTheme(){
-      const key = 'portfolio_theme_v1';
-      const btn = document.getElementById('themeToggle');
-      function apply(theme){
-        if(theme==='light'){
-          document.documentElement.style.setProperty('--bg','#f7fafc');
-          document.body.style.background = 'linear-gradient(180deg,#f7fafc,#eef2f7)';
-          document.documentElement.style.setProperty('--ink','#0b0f14');
-          document.documentElement.style.setProperty('--panel','rgba(0,0,0,0.04)');
-          document.documentElement.style.setProperty('--panel-2','rgba(0,0,0,0.08)');
-        }else{
-          document.documentElement.style.removeProperty('--bg');
-          document.documentElement.style.removeProperty('--ink');
-          document.documentElement.style.removeProperty('--panel');
-          document.documentElement.style.removeProperty('--panel-2');
-          document.body.removeAttribute('style');
+        // Mobile menu toggle
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
         }
-      }
-      let theme = localStorage.getItem(key) || 'dark';
-      apply(theme);
-      btn.addEventListener('click', ()=>{
-        theme = theme==='dark' ? 'light' : 'dark';
-        localStorage.setItem(key, theme);
-        apply(theme);
-      });
-    }
 
-    // --- Nav link smooth scroll focus fix (optional) ---
-    function setupNavClicks(){
-      document.querySelectorAll('.menu a[href^="#"]').forEach(a=>{
-        a.addEventListener('click', ()=>{
-          // default CSS smooth-behavior handles the scroll
-        });
-      });
-    }
-
-    // --- Footer year ---
-    function setYear(){
-      document.getElementById('year').textContent = new Date().getFullYear();
-    }
-
-    // Init
-    applyConfig();
-    setupScrollSpy();
-    setupReveals();
-    setupContactForm();
-    setupTheme();
-    setupNavClicks();
-    setYear();
-  </script>
+        // Scroll animations
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(section => observer.observe(section));
+    </script>
 </body>
 </html>
